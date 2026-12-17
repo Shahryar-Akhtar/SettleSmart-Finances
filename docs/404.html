@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SettleSmart</title>
+  <script>
+    (function() {
+      var path = window.location.pathname || '';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+
+      // If user hit /invite or invite link parameters, redirect directly to invite.html
+      if (path.indexOf('invite') !== -1 || search.indexOf('friend=') !== -1 || search.indexOf('space=') !== -1 || search.indexOf('tag=') !== -1) {
+        window.location.replace('/invite.html' + search + hash);
+        return;
+      }
+
+      // If verification link
+      if (path.indexOf('verify') !== -1 || search.indexOf('token_hash') !== -1 || hash.indexOf('token_hash') !== -1) {
+        window.location.replace('/verify.html' + search + hash);
+        return;
+      }
+
+      // Default redirect to home
+      window.location.replace('/' + search + hash);
+    })();
+  </script>
+</head>
+<body style="background: #070B0D; color: #FFFFFF; font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0;">
+  <p>Redirecting to SettleSmart...</p>
+</body>
+</html>

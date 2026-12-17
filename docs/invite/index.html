@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>You're Invited — SettleSmart</title>
+  <meta name="description" content="You've been invited to connect on SettleSmart. Join and start splitting shared expenses effortlessly.">
+  <meta name="theme-color" content="#070B0D">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://settle-smart.app/invite.html">
+  <meta property="og:title" content="You're Invited to SettleSmart">
+  <meta property="og:description" content="Connect instantly on SettleSmart to split expenses, settle debts, and manage shared living with zero friction.">
+  <meta property="og:image" content="/assets/app_icon.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/assets/app_icon.png">
+  <link rel="apple-touch-icon" href="/assets/app_icon.png">
+
+  <!-- Fonts & Core Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=2.5">
+
+  <!-- Immediate Theme Initializer -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('settlesmart-theme');
+        var theme = (saved === 'dark' || saved === 'light') ? saved : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <style>
+    /* Reset & Viewport Constraints */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow-x: hidden;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .invite-page-wrapper {
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(32px, 6vw, 60px) 20px clamp(48px, 8vw, 80px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .invite-card {
+      max-width: 520px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: var(--radius-lg);
+      padding: clamp(32px, 6vw, 48px) clamp(20px, 5vw, 36px);
+      text-align: center;
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.75), 0 0 40px -10px rgba(16, 185, 129, 0.2);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      position: relative;
+      overflow: hidden;
+      animation: cardAppear 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    [data-theme="light"] .invite-card {
+      background: #FFFFFF;
+      border-color: rgba(16, 185, 129, 0.25);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.1), 0 0 35px -10px rgba(16, 185, 129, 0.15);
+    }
+
+    @keyframes cardAppear {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .invite-icon-wrap {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(16, 185, 129, 0.06) 70%);
+      border: 2px solid rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 36px rgba(16, 185, 129, 0.35);
+      animation: pulseIcon 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseIcon {
+      0% { transform: scale(0.98); box-shadow: 0 0 25px rgba(16, 185, 129, 0.25); }
+      100% { transform: scale(1.04); box-shadow: 0 0 45px rgba(16, 185, 129, 0.45); }
+    }
+
+    .invite-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--mint);
+    }
+
+    [data-theme="light"] .invite-badge {
+      color: #047857;
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .invite-title {
+      font-size: clamp(1.6rem, 3.8vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    [data-theme="light"] .invite-title {
+      color: #0F172A;
+    }
+
+    .invite-tag-container {
+      margin: 12px 0 18px;
+    }
+
+    .invite-tag-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1.5px dashed rgba(16, 185, 129, 0.45);
+      border-radius: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--mint);
+      position: relative;
+    }
+
+    [data-theme="light"] .invite-tag-box {
+      background: rgba(16, 185, 129, 0.09);
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .tag-copy-btn {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--mint);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    [data-theme="light"] .tag-copy-btn {
+      color: #047857;
+      background: rgba(16, 185, 129, 0.2);
+    }
+
+    .tag-copy-btn:hover {
+      background: rgba(16, 185, 129, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .invite-desc {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    [data-theme="light"] .invite-desc {
+      color: #475569;
+    }
+
+    .btn-open-app {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 36px;
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      color: #FFFFFF !important;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 0.01em;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 30px -5px rgba(16, 185, 129, 0.5);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto 18px;
+    }
+
+    .btn-open-app:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 35px -4px rgba(16, 185, 129, 0.65);
+      color: #FFFFFF !important;
+    }
+
+    .btn-open-app:active {
+      transform: translateY(0);
+    }
+
+    /* Micro Highlights */
+    .features-pill-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 22px;
+    }
+
+    .feature-micro-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    [data-theme="light"] .feature-micro-pill {
+      background: rgba(0, 0, 0, 0.03);
+      border-color: rgba(0, 0, 0, 0.06);
+      color: #64748B;
+    }
+
+    /* Store Download Box */
+    .store-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.25s ease;
+      margin: 4px;
+    }
+
+    [data-theme="light"] .store-badge-btn {
+      background: #F8FAFC;
+      border-color: rgba(0, 0, 0, 0.08);
+      color: #0F172A;
+    }
+
+    .store-badge-btn:hover {
+      border-color: var(--mint);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Light Orbs -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+  <div class="ambient-glow-3"></div>
+
+  <!-- Persistent Floating Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrapper">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/app_icon.png" alt="SettleSmart Logo" class="brand-logo-img">
+          <span>SettleSmart</span>
+        </a>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme(event)" type="button" aria-label="Toggle light and dark mode" title="Switch Theme" style="width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; flex: 0 0 44px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 50% !important; cursor: pointer !important; padding: 0 !important;">
+            <span id="theme-icon-sun" class="theme-icon-wrap" style="pointer-events: none; display: flex; align-items: center; justify-content: center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+            <span id="theme-icon-moon" class="theme-icon-wrap" style="pointer-events: none; display: none; align-items: center; justify-content: center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+          <a href="/index.html" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span>Home</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="invite-page-wrapper">
+    <div class="invite-card">
+      <div class="invite-icon-wrap" id="invite-icon">👋</div>
+
+      <div class="invite-badge" id="invite-badge">
+        <span>✨ In-App Invitation</span>
+      </div>
+
+      <h1 class="invite-title" id="invite-title">Connect on SettleSmart</h1>
+
+      <div class="invite-tag-container" id="invite-tag-container" style="display: none;">
+        <div class="invite-tag-box">
+          <span id="invite-tag-text"></span>
+          <button class="tag-copy-btn" id="btn-copy-tag" onclick="copyTag(event)" type="button" title="Copy Tag">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span id="copy-btn-text">COPY</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="invite-desc" id="invite-desc">
+        Tap below to open SettleSmart. Connect instantly to split expenses, settle debts, and manage shared living with zero stress.
+      </p>
+
+      <!-- Primary CTA Button -->
+      <a id="btn-open-app" href="#" class="btn-open-app" onclick="openAppAction(event)">
+        <span>Open SettleSmart</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </a>
+
+      <!-- Micro Feature Chips -->
+      <div class="features-pill-row">
+        <div class="feature-micro-pill"><span>⚡</span> Instant Connect</div>
+        <div class="feature-micro-pill"><span>💸</span> Smart Split</div>
+        <div class="feature-micro-pill"><span>🔒</span> Private &amp; Offline-First</div>
+      </div>
+
+      <!-- Don't have app section -->
+      <div style="margin-top: 20px; border-top: 1px solid var(--border-subtle); padding-top: 20px;">
+        <div style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px; font-weight: 500;">
+          Don't have SettleSmart installed yet?
+        </div>
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <a href="https://play.google.com/store/apps/details?id=com.settlesmart.finance" target="_blank" rel="noopener" class="store-badge-btn">
+            <svg class="store-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1zM17.4 16l-3.8-3.8v-.4l3.8-3.8.1.1 4.5 2.5c1.3.7 1.3 1.9 0 2.6l-4.6 2.5v.5zM13.6 11.8l-9.8 9.8c.4.4 1 .4 1.7 0l11.9-6.8-3.8-3zM13.6 12.2l3.8-3-11.9-6.8c-.7-.4-1.3-.4-1.7 0l9.8 9.8z"/>
+            </svg>
+            <div style="text-align: left; line-height: 1.2;">
+              <div style="font-size: 0.72rem; color: var(--text-secondary);">Get it on</div>
+              <div style="font-size: 0.92rem; font-weight: 700;">Google Play</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Clean Luxury Footer -->
+  <footer class="site-footer" style="background: transparent; border-top: 1px solid var(--border-subtle); padding: 26px 0;">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--text-muted);">
+        <div>© 2026 SettleSmart. All rights reserved.</div>
+        <div style="display: flex; gap: 20px;">
+          <a href="/privacy.html" style="color: var(--text-secondary); text-decoration: none;">Privacy Policy</a>
+          <a href="/terms.html" style="color: var(--text-secondary); text-decoration: none;">Terms of Service</a>
+          <a href="/index.html" style="color: var(--mint); text-decoration: none;">Home</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=2.5"></script>
+  <script>
+    var currentTagValue = '';
+    var computedAppUrl = 'io.supabase.settlesmart://invite';
+
+    function buildAppUrls(friend, space) {
+      var query = '';
+      if (friend) {
+        query = 'friend=' + encodeURIComponent(friend);
+      } else if (space) {
+        query = 'space=' + encodeURIComponent(space);
+      }
+
+      var isAndroid = /Android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        // Official Android Intent URI for instant dispatch into SettleSmart with Google Play fallback
+        return 'intent://invite?' + query +
+          '#Intent;scheme=io.supabase.settlesmart;package=com.settlesmart.finance;' +
+          'S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.settlesmart.finance') +
+          ';end';
+      }
+
+      // iOS and desktop fallback
+      return 'io.supabase.settlesmart://invite?' + query;
+    }
+
+    function openAppAction(e) {
+      if (e && typeof e.preventDefault === 'function') {
+        e.preventDefault();
+      }
+      // Instant launch using the computed intent/scheme URL
+      window.location.href = computedAppUrl;
+    }
+
+    function copyTag(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (!currentTagValue) return;
+
+      var copyBtnText = document.getElementById('copy-btn-text');
+      var original = copyBtnText ? copyBtnText.textContent : 'COPY';
+
+      var done = function() {
+        if (copyBtnText) copyBtnText.textContent = 'COPIED! ✓';
+        setTimeout(function() {
+          if (copyBtnText) copyBtnText.textContent = original;
+        }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentTagValue).then(done).catch(function() {
+          fallbackCopy(currentTagValue, done);
+        });
+      } else {
+        fallbackCopy(currentTagValue, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      var textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        if (cb) cb();
+      } catch (err) {}
+      document.body.removeChild(textArea);
+    }
+
+    (function initInvitePage() {
+      var params = new URLSearchParams(window.location.search);
+      var friend = params.get('friend') || params.get('tag') || params.get('friend_tag') || params.get('uid');
+      var space = params.get('space') || params.get('household') || params.get('code');
+
+      var titleEl = document.getElementById('invite-title');
+      var descEl = document.getElementById('invite-desc');
+      var tagContainer = document.getElementById('invite-tag-container');
+      var tagText = document.getElementById('invite-tag-text');
+      var iconEl = document.getElementById('invite-icon');
+      var openBtn = document.getElementById('btn-open-app');
+      var badgeEl = document.getElementById('invite-badge');
+
+      computedAppUrl = buildAppUrls(friend, space);
+
+      if (friend) {
+        currentTagValue = friend.toUpperCase();
+        titleEl.textContent = "Connect on SettleSmart";
+        descEl.textContent = "Your friend has invited you to connect. Tap below to open SettleSmart and split expenses together effortlessly.";
+        tagText.textContent = currentTagValue;
+        tagContainer.style.display = 'block';
+        iconEl.textContent = '👋';
+        if (badgeEl) badgeEl.innerHTML = '<span>✨ Friend Invitation</span>';
+      } else if (space) {
+        currentTagValue = space.toUpperCase();
+        titleEl.textContent = "Join Space on SettleSmart";
+        descEl.textContent = "You've been invited to join a shared expense space. Tap below to automatically join and sync costs.";
+        tagText.textContent = currentTagValue;
+        tagContainer.style.display = 'block';
+        iconEl.textContent = '🏠';
+        if (badgeEl) badgeEl.innerHTML = '<span>✨ Space Invitation</span>';
+      }
+
+      if (openBtn) {
+        openBtn.href = computedAppUrl;
+      }
+    })();
+  </script>
+</body>
+</html>

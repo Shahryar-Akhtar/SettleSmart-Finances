@@ -1,0 +1,94 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==========================================
+    // Helper Functions
+    // ==========================================
+
+    /// Returns true if the request is from an authenticated user.
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /// Returns true if the authenticated user is a member of the specified household.
+    function isHouseholdMember(householdId) {
+      return isSignedIn() &&
+        request.auth.uid in get(/databases/$(database)/documents/households/$(householdId)).data.memberIds;
+    }
+
+    /// Returns the role of the authenticated user within the specified household.
+    function getMemberRole(householdId) {
+      return get(/databases/$(database)/documents/households/$(householdId)).data.members[request.auth.uid].role;
+    }
+
+    /// Returns true if the user is an admin or the creator of the household.
+    function isHouseholdAdmin(householdId) {
+      return isHouseholdMember(householdId) &&
+        getMemberRole(householdId) in ['admin', 'owner'];
+    }
+
+    // ==========================================
+    // User Documents
+    // ==========================================
+    match /users/{userId} {
+      // Any authenticated user can read user profiles
+      allow read: if isSignedIn();
+
+      // Users can only write their own profile
+      allow create: if isSignedIn() && request.auth.uid == userId;
+      allow update: if isSignedIn() && request.auth.uid == userId;
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // ==========================================
+    // Household Documents
+    // ==========================================
+    match /households/{householdId} {
+      // Only members can read household data
+      allow read: if isSignedIn() && (request.auth.uid in resource.data.memberIds);
+
+      // Any authenticated user can create a household (they become the owner)
+      allow create: if isSignedIn();
+
+      // Only members can update household data
+      allow update: if isHouseholdMember(householdId);
+
+      // Only the owner can delete a household
+      allow delete: if isSignedIn() &&
+        get(/databases/$(database)/documents/households/$(householdId)).data.createdBy == request.auth.uid;
+
+      // ------------------------------------------
+      // Expenses Subcollection
+      // ------------------------------------------
+      match /expenses/{expenseId} {
+        allow read: if isHouseholdMember(householdId);
+        allow create: if isHouseholdMember(householdId);
+        allow update: if isHouseholdMember(householdId);
+        allow delete: if isHouseholdMember(householdId);
+      }
+
+      // ------------------------------------------
+      // Chores Subcollection
+      // ------------------------------------------
+      match /chores/{choreId} {
+        allow read: if isHouseholdMember(householdId);
+        allow create: if isHouseholdMember(householdId);
+        allow update: if isHouseholdMember(householdId);
+        allow delete: if isHouseholdAdmin(householdId) ||
+          (isHouseholdMember(householdId) && resource.data.createdBy == request.auth.uid);
+      }
+
+      // ------------------------------------------
+      // Receipts Subcollection
+      // ------------------------------------------
+      match /receipts/{receiptId} {
+        allow read: if isHouseholdMember(householdId);
+        allow create: if isHouseholdMember(householdId);
+        allow update: if isHouseholdMember(householdId);
+        allow delete: if isHouseholdAdmin(householdId) ||
+          (isHouseholdMember(householdId) && resource.data.uploadedBy == request.auth.uid);
+      }
+    }
+  }
+}

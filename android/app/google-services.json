@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "918753050625",
+    "project_id": "homehq-app-4f691",
+    "storage_bucket": "homehq-app-4f691.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:918753050625:android:44c64673014e6475210000",
+        "android_client_info": {
+          "package_name": "com.settlesmart.finance"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "918753050625-am13t6b18bqb6i20evaff8s7d7unfjtf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrTJoIrSn25pdMOl0ckq_-Dh5OYnNitxI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "918753050625-am13t6b18bqb6i20evaff8s7d7unfjtf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "918753050625-tordj5pflvrsflj3qfcjm584iphk9ndm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.sherry.homehq"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:918753050625:android:ce8df3b75a0bb1ae210000",
+        "android_client_info": {
+          "package_name": "com.sherry.homehq"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "918753050625-am13t6b18bqb6i20evaff8s7d7unfjtf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrTJoIrSn25pdMOl0ckq_-Dh5OYnNitxI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "918753050625-am13t6b18bqb6i20evaff8s7d7unfjtf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "918753050625-tordj5pflvrsflj3qfcjm584iphk9ndm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.sherry.homehq"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

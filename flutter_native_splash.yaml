@@ -1,0 +1,13 @@
+flutter_native_splash:
+  color: "#070B0D"
+  color_dark: "#070B0D"
+  image: assets/images/splash_banknote.png
+  image_dark: assets/images/splash_banknote.png
+  android_12:
+    color: "#070B0D"
+    color_dark: "#070B0D"
+    image: assets/images/splash_banknote.png
+    image_dark: assets/images/splash_banknote.png
+  android: true
+  ios: true
+  web: false

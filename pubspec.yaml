@@ -1,0 +1,85 @@
+name: homehq
+description: Household management and personal finance application.
+publish_to: 'none'
+version: 1.0.27+31
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  fpdart: ^1.2.0
+  equatable: ^2.0.7
+  get_it: ^9.2.1
+  injectable: ^3.0.0
+  go_router: ^17.3.0
+  google_sign_in: ^6.3.0
+  sign_in_with_apple: ^8.2.0
+  hive_ce: ^2.20.0
+  fl_chart: ^1.2.0
+  intl: ^0.20.0
+  flutter_animate: ^4.5.0
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  image_picker: ^1.0.8
+  uuid: ^4.5.1
+
+  crypto: any
+  hive_ce_flutter: ^2.3.4
+  table_calendar: ^3.2.1
+  share_plus: ^12.0.2
+  app_links: ^7.2.1
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^7.4.2
+  firebase_messaging: ^16.7.0
+  flutter_local_notifications: ^22.3.1
+  supabase_flutter: ^2.18.0
+  firebase_core: ^4.15.0
+  url_launcher: ^6.3.2
+  http: ^1.6.0
+  timezone: ^0.11.1
+  flutter_timezone: ^5.1.0
+  permission_handler: ^11.3.1
+  shared_preferences: ^2.5.5
+  file_picker: ^8.1.0
+  csv: ^8.0.0
+  google_generative_ai: ^0.4.7
+  smooth_page_indicator: ^3.0.0
+  purchases_flutter: ^10.14.0
+  purchases_ui_flutter: ^10.14.0
+  sentry_flutter: ^10.2.0
+  sensors_plus: ^7.1.1
+  audioplayers: ^6.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.4.13
+  injectable_generator: ^3.1.2
+  freezed: ^4.0.1
+  json_serializable: ^6.14.1
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.4
+  flutter_native_splash: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
+  image: ^4.10.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/sounds/
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/app_icon.png"
+  adaptive_icon_background: "assets/images/app_icon.png"
+  adaptive_icon_foreground: "assets/images/app_icon.png"
+  remove_alpha_ios: true
+
+dependency_overrides:
+  flutter_plugin_android_lifecycle: 2.0.20

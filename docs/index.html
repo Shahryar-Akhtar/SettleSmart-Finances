@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SettleSmart — Split Smart. Settle Seamless. Live Harmonious.</title>
+  <meta name="description" content="The ultimate shared living and expense splitting companion for housemates, couples, and friends. Track expenses, split debts fairly, organize chores, and sync seamlessly offline or online.">
+  <meta name="theme-color" content="#070B0D">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://settle-smart.app/">
+  <meta property="og:title" content="SettleSmart — Financial Harmony for Shared Living">
+  <meta property="og:description" content="Track expenses, split debts, organize chores, and sync offline with zero friction. Built for modern flatmates and friends.">
+  <meta property="og:image" content="assets/logo.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/app_icon.png">
+  <link rel="apple-touch-icon" href="assets/app_icon.png">
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2.5">
+
+  <!-- Immediate Theme Initializer (prevents flicker) -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('settlesmart-theme');
+        var theme = (saved === 'dark' || saved === 'light') ? saved : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Ambient Light Orbs -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+  <div class="ambient-glow-3"></div>
+
+  <!-- Persistent Floating Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrapper">
+        <a href="#" class="brand-link">
+          <img src="assets/app_icon.png" alt="SettleSmart Logo" class="brand-logo-img">
+          <span>SettleSmart</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#calculator">Live Split Demo</a></li>
+          <li><a href="#security">Architecture</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme(event)" type="button" aria-label="Toggle light and dark mode" title="Switch Theme" style="width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; flex: 0 0 44px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 50% !important; cursor: pointer !important; padding: 0 !important;">
+            <!-- Sun Icon (shown in dark mode to switch to light) -->
+            <span id="theme-icon-sun" class="theme-icon-wrap" style="pointer-events: none; display: flex; align-items: center; justify-content: center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+            <!-- Moon Icon (shown in light mode to switch to dark) -->
+            <span id="theme-icon-moon" class="theme-icon-wrap" style="pointer-events: none; display: none; align-items: center; justify-content: center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+          <a href="#download" class="btn btn-primary nav-cta-btn">
+            <span class="btn-text-desktop">Get SettleSmart</span>
+            <span class="btn-text-mobile">Get App</span>
+            <svg class="nav-cta-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="badge-pill">
+        <span>✨</span>
+        <span>Next-Gen Financial Living & Harmony</span>
+      </div>
+
+      <h1 class="hero-title">
+        Split Smart. Settle Seamless. <br>
+        <span class="gradient-text">Live Harmonious.</span>
+      </h1>
+
+      <p class="hero-description">
+        The ultimate financial companion for flatmates, couples, and friends. Track shared expenses, settle debts with mathematical elegance, organize household chores, and maintain complete transparency — online or 100% offline.
+      </p>
+
+      <div class="hero-cta-group" id="download">
+        <!-- Google Play Button -->
+        <a href="https://play.google.com/store/apps/details?id=com.settlesmart.finance" target="_blank" class="store-badge-btn">
+          <svg class="store-icon" viewBox="0 0 24 24">
+            <path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1zM17.4 16l-3.8-3.8v-.4l3.8-3.8.1.1 4.5 2.5c1.3.7 1.3 1.9 0 2.6l-4.6 2.5v.5zM13.6 11.8l-9.8 9.8c.4.4 1 .4 1.7 0l11.9-6.8-3.8-3zM13.6 12.2l3.8-3-11.9-6.8c-.7-.4-1.3-.4-1.7 0l9.8 9.8z"/>
+          </svg>
+          <div class="store-btn-text">
+            <span class="subtext">Available on</span>
+            <span class="maintext">Google Play</span>
+          </div>
+        </a>
+
+        <!-- Apple App Store Button -->
+        <a href="#" class="store-badge-btn">
+          <svg class="store-icon" viewBox="0 0 24 24">
+            <path d="M18.7 19.5c-.8 1.2-1.7 2.4-3 2.4-1.3 0-1.7-.8-3.2-.8-1.5 0-2 .8-3.2.8-1.3 0-2.3-1.3-3.1-2.5-1.7-2.4-3-6.9-1.2-10 1-1.5 2.5-2.5 4.3-2.5 1.3 0 2.5.9 3.3.9.8 0 2.3-1.1 3.9-.9 1.5.1 2.8.7 3.6 1.9-3.2 1.9-2.7 6.1.5 7.4-.7 1.3-1.3 2.5-2.1 3.7zM15.9 6.2c.7-.9 1.1-2.1 1-3.3-1.1.1-2.3.7-3 1.6-.6.7-1.1 2-1 3.1 1.2.1 2.3-.5 3-1.4z"/>
+          </svg>
+          <div class="store-btn-text">
+            <span class="subtext">Download for</span>
+            <span class="maintext">iOS App Store</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Highlights Bar -->
+      <div class="highlights-bar">
+        <div class="highlight-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>100% Offline First</span>
+        </div>
+        <div class="highlight-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>End-to-End Supabase Sync</span>
+        </div>
+        <div class="highlight-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>Zero Ads or Data Selling</span>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Device Mockup -->
+      <div class="mockup-wrapper">
+        <!-- Floating Glass Badges -->
+        <div class="floating-glass-badge badge-left">
+          <div class="f-badge-icon">🎯</div>
+          <div>
+            <div class="f-badge-title">Safe-to-Spend™ Compass</div>
+            <div class="f-badge-sub">Daily limit calculated in real-time</div>
+          </div>
+        </div>
+
+        <div class="floating-glass-badge badge-right">
+          <div class="f-badge-icon">💡</div>
+          <div>
+            <div class="f-badge-title">AI Spending Insights</div>
+            <div class="f-badge-sub">Proactive monthly pacing alerts</div>
+          </div>
+        </div>
+
+        <div class="device-phone">
+          <div class="device-inner">
+            <div class="phone-notch"></div>
+            
+            <div class="app-screen-content">
+              <div class="screen-header">
+                <div class="space-pill">🏡 Elm Street Residence</div>
+                <div style="font-size: 0.75rem; color: #94A3B8;">4 Members</div>
+              </div>
+
+              <!-- Safe-to-Spend Mini Bar -->
+              <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 12px; padding: 7px 11px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span style="font-size: 0.8rem;">🎯</span>
+                  <span style="font-size: 0.72rem; color: #E2E8F0; font-weight: 600;">Safe-to-Spend Today</span>
+                </div>
+                <span style="font-size: 0.76rem; color: #34D399; font-weight: 800;">$42.50 / day</span>
+              </div>
+
+              <!-- Balance Card -->
+              <div class="balance-card-ui">
+                <div class="balance-label">Overall Balance</div>
+                <div class="balance-number">+$145.50</div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="font-size: 0.74rem; color: #A7F3D0;">You are owed across 3 friends</span>
+                  <span class="settle-quick-btn">Settle Up</span>
+                </div>
+              </div>
+
+              <!-- Transactions Feed -->
+              <div class="tx-list-ui">
+                <div class="tx-row-ui">
+                  <div class="tx-row-left">
+                    <div class="tx-icon-circle" style="background: rgba(76, 175, 80, 0.2); color: #4CAF50;">🛒</div>
+                    <div>
+                      <div class="tx-title">Organic Groceries & Produce</div>
+                      <div class="tx-subtitle">Split equally • You paid $180.00</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="tx-amount">+$135.00</div>
+                    <div class="tx-split-tag">You get back</div>
+                  </div>
+                </div>
+
+                <div class="tx-row-ui">
+                  <div class="tx-row-left">
+                    <div class="tx-icon-circle" style="background: rgba(33, 150, 243, 0.2); color: #2196F3;">⚡</div>
+                    <div>
+                      <div class="tx-title">High-Speed Fiber Internet</div>
+                      <div class="tx-subtitle">Paid by Alex • Split 4 ways</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="tx-amount" style="color: #F87171;">-$20.00</div>
+                    <div class="tx-split-tag" style="color: #F87171;">You owe Alex</div>
+                  </div>
+                </div>
+
+                <div class="tx-row-ui">
+                  <div class="tx-row-left">
+                    <div class="tx-icon-circle" style="background: rgba(16, 185, 129, 0.2); color: #10B981;">🤝</div>
+                    <div>
+                      <div class="tx-title">Settlement: Sarah K.</div>
+                      <div class="tx-subtitle">Marked paid via Bank Transfer</div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="tx-amount" style="color: #34D399;">+$45.00</div>
+                    <div class="tx-split-tag">Settled ✓</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid Features Section -->
+  <section class="section-padding" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Engineered For Living</div>
+        <h2 class="section-title">Sophistication In Every Detail</h2>
+        <p class="section-desc">Experience an intelligent ecosystem that eliminates awkward money talks, simplifies room management, and protects your privacy.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Feature 1 -->
+        <div class="bento-card bento-span-2">
+          <div>
+            <div class="bento-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7.5" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+            </div>
+            <h3 class="bento-title">Smart Multi-Way Splitting Engine</h3>
+            <p class="bento-desc">Split bills however life demands: equally, by exact custom amounts, by percentages, or weighted shares. SettleSmart simplifies debt paths into the minimum possible transactions, eliminating circular obligations forever.</p>
+          </div>
+          <div>
+            <span class="bento-tag">✨ Zero Circular Debts</span>
+            <span class="bento-tag">Equal, Exact & Percentages</span>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="bento-card">
+          <div>
+            <div class="bento-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3 class="bento-title">Spaces & Households</h3>
+            <p class="bento-desc">Keep your roommate rent separate from your vacation trip or personal expenses with fully isolated Spaces.</p>
+          </div>
+          <div>
+            <span class="bento-tag">🏡 Multi-Household</span>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="bento-card">
+          <div>
+            <div class="bento-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </div>
+            <h3 class="bento-title">Safe-to-Spend™ Daily Compass</h3>
+            <p class="bento-desc">Eliminate budget guesswork. SettleSmart dynamically calculates your exact daily spending allowance based on remaining days, recurring bills, and current pacing.</p>
+          </div>
+          <div>
+            <span class="bento-tag">🎯 Dynamic Daily Pacing</span>
+            <span class="bento-tag">📅 Fixed Bill Deductions</span>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="bento-card">
+          <div>
+            <div class="bento-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            </div>
+            <h3 class="bento-title">100% Offline Outbox Sync</h3>
+            <p class="bento-desc">No network in the grocery store basement or on a flight? Add expenses without pause. SettleSmart stores locally and syncs automatically.</p>
+          </div>
+          <div>
+            <span class="bento-tag">⚡ Zero-Latency Hive Cache</span>
+          </div>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="bento-card">
+          <div>
+            <div class="bento-icon-box" style="background: rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.3); color: #D4AF37;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3 class="bento-title">AI Insights & Rollover Savings</h3>
+            <p class="bento-desc">Get intelligent AI forecasts that detect anomalous spending before you overspend. When you finish under budget, rollover surplus compounds into custom Savings Goal Buckets.</p>
+          </div>
+          <div>
+            <span class="bento-tag">🤖 AI Spending Forecasts</span>
+            <span class="bento-tag">💰 Rollover Surplus Buckets</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Split Calculator -->
+  <section class="section-padding" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Interactive Simulator</div>
+        <h2 class="section-title">See The Math In Real-Time</h2>
+        <p class="section-desc">Try our interactive split simulation. See how cleanly SettleSmart balances shared costs and provides instant clarity.</p>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-grid">
+          <div class="calc-left">
+            <div class="calc-control-group">
+              <label class="calc-label" for="calc-amount">Total Expense Amount</label>
+              <div class="calc-input-row">
+                <span class="calc-currency-symbol">$</span>
+                <input type="number" id="calc-amount" class="calc-input" value="180" min="1" step="1">
+              </div>
+            </div>
+
+            <div class="calc-control-group">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <label class="calc-label" style="margin: 0;">Number of Friends / Roommates</label>
+                <span id="calc-people-count" style="font-weight: 700; color: #34D399;">3</span>
+              </div>
+              <input type="range" id="calc-people-slider" class="calc-slider" min="2" max="8" value="3">
+            </div>
+
+            <div class="calc-control-group" style="margin-bottom: 0;">
+              <label class="calc-label">Calculated Breakdown</label>
+              <div id="calc-breakdown-list" class="tx-list-ui"></div>
+            </div>
+          </div>
+
+          <div class="calc-right">
+            <div class="calc-result-box">
+              <div class="calc-result-badge">Each Member Pays</div>
+              <div class="calc-result-value" id="calc-result" data-val="60">$60.00</div>
+              <p class="calc-result-sub">No awkward calculations, rounded pennies, or missed debts. Every member receives a clean instant settlement summary.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture & Security Badges -->
+  <section class="section-padding" id="security" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Enterprise-Grade Foundations</div>
+        <h2 class="section-title">Security & Transparency First</h2>
+        <p class="section-desc">We never sell your financial records. Your data is your property, safeguarded by modern cloud engineering.</p>
+      </div>
+
+      <div class="bento-grid security-grid">
+        <div class="bento-card">
+          <div class="bento-icon-box" style="color: #10B981;">🛡️</div>
+          <h4 class="security-card-title">End-to-End TLS</h4>
+          <p class="security-card-desc">All client and server communication is secured with TLS/HTTPS 256-bit encryption.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon-box" style="color: #3B82F6;">⚡</div>
+          <h4 class="security-card-title">Supabase Cloud</h4>
+          <p class="security-card-desc">Row-level security ensures only verified members of your Space can access transaction logs.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon-box" style="color: #D4AF37;">🚨</div>
+          <h4 class="security-card-title">Sentry Telemetry</h4>
+          <p class="security-card-desc">Real-time crash diagnostics and performance monitoring keep SettleSmart ultra-responsive.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon-box" style="color: #EC4899;">👁️</div>
+          <h4 class="security-card-title">Accessibility First</h4>
+          <p class="security-card-desc">Full TalkBack & VoiceOver screen-reader compliance with alt-text across all interactive controls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section-padding" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Frequently Asked Questions</div>
+        <h2 class="section-title">Everything You Need To Know</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Does SettleSmart connect directly to my bank account?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            No. SettleSmart is an informational calculator and shared ledger. We do not store bank passwords, credit card numbers, or execute wire transfers. You maintain 100% control over how and when real-world payments occur.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I use SettleSmart when I have no internet connection?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Yes! SettleSmart features an offline-first architecture powered by Hive local storage. You can record expenses or check chore lists without internet. Once you reconnect, all updates synchronize automatically in the background.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Is SettleSmart free to use?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Every new user starts with a 7-day free trial! SettleSmart also offers an introductory promotion of $1.49/month (less than a cup of coffee!) for your first 3 months, and then $4.99/month thereafter — or save 33% with our Annual plan at $39.99/year. This includes full access to all features: AI receipt scanning, smart budgeting, automated debt simplification, multi-space management, offline mode, and real-time synchronization. You can cancel anytime directly via Google Play or the Apple App Store.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How do I delete my data or account?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            You can delete individual expenses or leave spaces at any time. To completely delete your account and all associated personal data, navigate to Settings > Account Management > Delete Account, or email settlesmart.app@gmail.com.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <div class="container">
+    <div class="cta-banner">
+      <h2 style="font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 800; margin-bottom: 16px; letter-spacing: -0.03em;">
+        Ready For Harmonious Shared Living?
+      </h2>
+      <p style="font-size: 1.15rem; color: #94A3B8; max-width: 600px; margin: 0 auto 36px;">
+        Join flatmates, couples, and friends enjoying seamless finances without the headaches.
+      </p>
+      <a href="#download" class="btn btn-primary" style="padding: 14px 34px; font-size: 1.05rem;">
+        <span>Download SettleSmart</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-brand-title">
+            <img src="assets/app_icon.png" alt="SettleSmart Logo" style="width: 28px; height: 28px; border-radius: 8px;">
+            <span>SettleSmart</span>
+          </div>
+          <p style="font-size: 0.88rem; color: #94A3B8; line-height: 1.6; margin-bottom: 16px;">
+            The intelligent, privacy-focused expense ledger and household chore manager for modern shared living.
+          </p>
+          <div style="font-size: 0.84rem; color: #64748B;">
+            Official Support: <a href="mailto:settlesmart.app@gmail.com" class="copy-email-btn" style="color: #34D399; text-decoration: none; font-weight: 600;">settlesmart.app@gmail.com</a>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#calculator">Split Simulator</a></li>
+            <li><a href="#security">Architecture</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Legal & Policies</h5>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="refund.html">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="footer-col-title">Creator</h5>
+          <ul class="footer-links">
+            <li style="color: #FFFFFF; font-weight: 600;">Shahryar Akhtar</li>
+            <li><a href="https://github.com/Shahryar-Akhtar" target="_blank">GitHub Profile</a></li>
+            <li>Version 1.0.0 Production</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 SettleSmart. All rights reserved.</div>
+        <div style="display: flex; gap: 20px;">
+          <a href="privacy.html" style="color: #64748B; text-decoration: none;">Privacy</a>
+          <a href="terms.html" style="color: #64748B; text-decoration: none;">Terms</a>
+          <a href="refund.html" style="color: #64748B; text-decoration: none;">Refunds</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=2.5"></script>
+</body>
+</html>

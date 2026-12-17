@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refund Policy — SettleSmart</title>
+  <meta name="description" content="Official In-App Purchase and Subscription Refund Policy for SettleSmart.">
+  <link rel="icon" type="image/png" href="assets/app_icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2.5">
+
+  <!-- Immediate Theme Initializer (prevents flicker) -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('settlesmart-theme');
+        var theme = (saved === 'dark' || saved === 'light') ? saved : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-3"></div>
+
+  <!-- Persistent Floating Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-wrapper">
+        <a href="index.html" class="brand-link">
+          <img src="assets/app_icon.png" alt="SettleSmart Logo" class="brand-logo-img">
+          <span>SettleSmart</span>
+        </a>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme(event)" type="button" aria-label="Toggle light and dark mode" title="Switch Theme" style="width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; flex: 0 0 44px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 50% !important; cursor: pointer !important; padding: 0 !important;">
+            <span id="theme-icon-sun" class="theme-icon-wrap" style="pointer-events: none; display: flex; align-items: center; justify-content: center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+            <span id="theme-icon-moon" class="theme-icon-wrap" style="pointer-events: none; display: none; align-items: center; justify-content: center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </button>
+          <a href="index.html" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <span>Back to Home</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="legal-page-header">
+      <div class="badge-pill">
+        <span>💳</span>
+        <span>In-App Purchases & Billing</span>
+      </div>
+      <h1 class="hero-title" style="margin-bottom: 8px;">Refund Policy</h1>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Last Updated: October 23, 2026 • Version 1.0.0</p>
+    </div>
+
+    <main class="legal-content-card">
+      <p>Thank you for choosing <strong>SettleSmart</strong>. We want to ensure you have a transparent understanding of how billing, cancellations, and refunds work for our digital subscriptions and in-app purchases.</p>
+
+      <h2>1. In-App Purchase Billing</h2>
+      <p>All digital purchases, upgrades (such as SettleSmart Pro), and subscriptions within the SettleSmart mobile application are processed through third-party platform stores:</p>
+      <ul>
+        <li><strong>Google Play Store</strong> for Android devices</li>
+        <li><strong>Apple App Store</strong> for iOS devices</li>
+      </ul>
+      <p>SettleSmart does not directly collect, process, or store credit card numbers or bank payment details. All transactions are securely managed by Google or Apple under their respective merchant terms.</p>
+
+      <h2>2. Free Trials & Automatic Renewal</h2>
+      <ul>
+        <li>If you subscribe with a free trial period, you will not be charged if you cancel at least 24 hours prior to the trial expiration date.</li>
+        <li>Once a trial concludes, the subscription automatically renews at the standard listed rate unless canceled through your Google Play or Apple ID account settings.</li>
+      </ul>
+
+      <h2>3. How to Request a Refund</h2>
+      <p>Because billing is handled directly by platform app stores, refund requests are governed by Google's and Apple's official refund policies:</p>
+
+      <h3>For Android (Google Play):</h3>
+      <ol style="padding-left: 24px; color: var(--text-secondary); margin-bottom: 20px;">
+        <li style="margin-bottom: 8px;">Visit <a href="https://support.google.com/googleplay/workflow/9818886" target="_blank" style="color: var(--mint);">Google Play Refund Request</a> in your web browser, or open the Google Play Store app &gt; Profile &gt; <strong>Payments &amp; subscriptions</strong> &gt; <strong>Budget &amp; history</strong>.</li>
+        <li style="margin-bottom: 8px;">Select the SettleSmart order and tap <strong>Report a problem</strong> / <strong>Request a refund</strong>.</li>
+        <li style="margin-bottom: 8px;">Google typically issues automatic refunds if requested within 48 hours of purchase.</li>
+      </ol>
+
+      <h3>For iOS (Apple App Store):</h3>
+      <ol style="padding-left: 24px; color: var(--text-secondary); margin-bottom: 20px;">
+        <li style="margin-bottom: 8px;">Go to <a href="https://reportaproblem.apple.com/" target="_blank" style="color: var(--mint);">reportaproblem.apple.com</a> and sign in with your Apple ID.</li>
+        <li style="margin-bottom: 8px;">Select <strong>"I'd like to..."</strong> and choose <strong>"Request a refund"</strong>.</li>
+        <li style="margin-bottom: 8px;">Choose the reason for your request, select SettleSmart, and submit. Apple will review and notify you of their decision within 48 hours.</li>
+      </ol>
+
+      <h2>4. Subscription Cancellation</h2>
+      <p>You can cancel your subscription at any time:</p>
+      <ul>
+        <li>Canceling prevents future recurring charges.</li>
+        <li>You will continue to have full access to your Pro features until the end of your current paid billing period.</li>
+      </ul>
+
+      <h2>5. Need Help?</h2>
+      <p>If you encounter technical issues with your subscription, have trouble restoring purchases, or have any billing questions, our team is always happy to help:</p>
+      <ul>
+        <li><strong>App:</strong> SettleSmart</li>
+        <li><strong>Developer:</strong> Shahryar Akhtar</li>
+        <li><strong>Website:</strong> <a href="https://settle-smart.app" style="color: var(--mint);">https://settle-smart.app</a></li>
+        <li><strong>Support Email:</strong> <a href="mailto:settlesmart.app@gmail.com" style="color: var(--mint);">settlesmart.app@gmail.com</a></li>
+      </ul>
+    </main>
+
+    <footer class="site-footer" style="background: transparent; border-top: 1px solid var(--border-subtle); padding: 30px 0;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--text-muted);">
+        <div>© 2026 SettleSmart. All rights reserved.</div>
+        <div style="display: flex; gap: 20px;">
+          <a href="privacy.html" style="color: var(--text-secondary); text-decoration: none;">Privacy Policy</a>
+          <a href="terms.html" style="color: var(--text-secondary); text-decoration: none;">Terms of Service</a>
+          <a href="index.html" style="color: var(--mint); text-decoration: none;">Home</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js?v=2.5"></script>
+</body>
+</html>
